@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/banner.svg" alt="KubeDoom on Kubernetes" width="100%">
+</p>
+
 # KubeDoom on Kubernetes
 
 [![Helm](https://img.shields.io/badge/Helm-3-0F1689?logo=helm&logoColor=white)](https://helm.sh/)
