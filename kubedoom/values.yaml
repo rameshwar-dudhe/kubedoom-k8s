@@ -1,0 +1,49 @@
+# Default values for kubedoom.
+
+image:
+  # Official image lives on GitHub Container Registry, not Docker Hub.
+  repository: ghcr.io/storax/kubedoom
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# RBAC controls what kubedoom is allowed to see/kill.
+rbac:
+  create: true
+  # "cluster"   -> ClusterRole + ClusterRoleBinding, can see/kill pods in ALL namespaces
+  # "namespace" -> Role + RoleBinding, restricted to the release namespace only
+  #
+  # NOTE: upstream's own example manifest binds to the built-in cluster-admin
+  # ClusterRole. This chart intentionally uses a minimal custom role instead
+  # (pods: get/list/watch/delete only) for both scopes, which is sufficient
+  # for normal gameplay and much safer.
+  scope: namespace
+
+serviceAccount:
+  create: true
+  # If not set, a name is generated from the release name.
+  name: ""
+
+service:
+  type: NodePort
+  vncPort: 5900
+  # Leave empty to let Kubernetes pick a random port in the NodePort range
+  # (30000-32767); set a specific value here to pin it.
+  nodePort: ""
+
+# The VNC password is baked into the upstream image at build time (default:
+# "idbehold") and is NOT configurable via an environment variable. To ship a
+# different password you must build your own image with
+# `--build-arg=VNCPASSWORD=yourpassword` from the upstream Dockerfile and
+# point image.repository/tag at it.
+
+resources: {}
+  # limits:
+  #   cpu: 500m
+  #   memory: 512Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

@@ -1,0 +1,14 @@
+apiVersion: v2
+name: kubedoom
+description: Helm chart to deploy KubeDoom - kill Kubernetes pods by fragging them in Doom
+type: application
+version: 0.1.0
+appVersion: "latest"
+keywords:
+  - kubedoom
+  - doom
+  - fun
+  - chaos-engineering
+home: https://github.com/storax/kubedoom
+sources:
+  - https://github.com/storax/kubedoom

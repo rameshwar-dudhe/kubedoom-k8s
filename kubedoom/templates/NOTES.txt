@@ -1,0 +1,36 @@
+KubeDoom has been deployed as {{ include "kubedoom.fullname" . }} in namespace {{ .Release.Namespace }}.
+
+RBAC scope: {{ .Values.rbac.scope }}
+{{- if eq .Values.rbac.scope "cluster" }}
+  (kubedoom can list/delete pods in ALL namespaces)
+{{- else }}
+  (kubedoom can list/delete pods only in {{ .Release.Namespace }})
+{{- end }}
+
+{{- if eq .Values.service.type "NodePort" }}
+1) Service is exposed as NodePort. Get the assigned port and any node IP:
+
+   kubectl get svc -n {{ .Release.Namespace }} {{ include "kubedoom.fullname" . }}
+   kubectl get nodes -o wide
+
+2) Connect a VNC client directly to <any-node-ip>:<nodePort>, e.g.:
+
+   vncviewer <node-ip>:<nodePort>
+{{- else }}
+1) Port-forward the VNC port to your machine:
+
+   kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "kubedoom.fullname" . }} 5900:{{ .Values.service.vncPort }}
+
+2) Connect with any VNC client, e.g.:
+
+   vncviewer localhost:5900
+{{- end }}
+
+3) VNC password is baked into the image (upstream default: "idbehold").
+
+4) Every running pod (matching the configured RBAC scope) appears in-game as a
+   monster. Frag a monster to delete the corresponding pod.
+
+To remove everything:
+
+   helm uninstall {{ .Release.Name }} -n {{ .Release.Namespace }}
